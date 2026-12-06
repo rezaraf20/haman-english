@@ -34,10 +34,11 @@ function renderToday(){
   var goal = prefs.mins || 40, mins = Math.round((dayRec().s || 0) / 60), hr = new Date().getHours();
   var hello = hr < 5 ? 'شب بخیر' : hr < 12 ? 'صبح بخیر' : hr < 18 ? 'روز بخیر' : 'عصر بخیر', nm = prefs.name || (session ? session.user.email.split('@')[0] : '');
   var tk = topTask(), t = todayWord;
-  var h = '<div class="hero"><div><div class="hello">'+hello+(nm ? '، '+esc(nm) : '')+'</div><div class="hsub">هدف امروز: '+goal+' دقیقه</div><div class="flame">🔥 '+streak+' روز پیاپی</div></div>'+ring(mins / goal, mins+' / '+goal, 'دقیقه')+'</div>';
+  var h = '<div class="hero"><div><div class="hello">'+hello+(nm ? '، '+esc(nm) : '')+'</div><div class="hsub">هدف امروز: '+goal+' دقیقه</div><div class="flame">🔥 '+streak+' روز پیاپی</div>'+xpBlock()+'</div>'+ring(mins / goal, mins+' / '+goal, 'دقیقه')+'</div>';
   h += '<button class="daily-btn cta" '+tk.a+'>'+tk.t+' ←</button>';
+  h += questsHtml();
   h += '<div class="daily-card" style="margin-top:14px"><div class="daily-eyebrow">کلمهٔ امروز</div><div class="daily-title">'+emo(t)+' '+esc(t.w)+' <span style="font-weight:400;font-size:13px;color:var(--fg-mut)">'+esc(t.ipa)+'</span></div><p class="daily-usage" style="margin:0">'+esc(t.fa)+' <button class="mini" style="width:auto;display:inline;padding:2px 10px" data-say="'+esc(t.w)+'" data-lang="en-GB">🔊</button></p></div>';
-  h += planHtml() + heatHtml();
+  h += planHtml() + heatHtml() + badgesHtml();
   h += '<div class="daily-card" style="margin-top:12px"><div class="daily-eyebrow">ظاهر و تجربه</div><div class="chips" style="padding-top:2px">'+[['auto', 'خودکار'], ['light', 'روشن'], ['dark', 'تیره']].map(function(x){ return '<button class="chip '+((prefs.theme || 'auto') === x[0] ? 'active' : '')+'" data-ui="theme" data-v="'+x[0]+'">'+x[1]+'</button>'; }).join('')+'</div><div class="chips" style="padding-top:2px"><button class="chip '+(prefs.haptic !== false ? 'active' : '')+'" data-ui="haptic">ویبره '+(prefs.haptic !== false ? 'روشن' : 'خاموش')+'</button><button class="chip '+(reduceMotion() ? 'active' : '')+'" data-ui="rm">کاهش حرکت '+(prefs.rm ? 'روشن' : 'خودکار')+'</button></div></div>';
   return h;
 }

@@ -47,7 +47,7 @@ async function pullMerge(){
     var r = await sbFetch('/rest/v1/progress?select=data', {}, t);
     if(r.ok){
       var rows = await r.json();
-      if(rows.length){ var d = rows[0].data || {}; mergeDone(gDone, d.g); mergeDone(vDone, d.v); streak = Math.max(streak, d.streak || 0); if(d.p){ prefs = Object.assign({}, d.p, prefs); } }
+      if(rows.length){ var d = rows[0].data || {}; mergeDone(gDone, d.g); mergeDone(vDone, d.v); streak = Math.max(streak, d.streak || 0); if(d.p){ var lg = prefs.g; prefs = Object.assign({}, d.p, prefs); if(d.p.g){ var sg = d.p.g, la = lg || {}; prefs.g = {xp: Math.max(la.xp || 0, sg.xp || 0), badges: Object.assign({}, sg.badges, la.badges), log: Object.assign({}, sg.log, la.log), c: Object.assign({}, sg.c, la.c), q: Object.assign({}, sg.q, la.q)}; } } }
     }
     save('haman_done', gDone); save('haman_vocab_done', vDone); save('haman_streak', streak); save('haman_prefs', prefs);
     await push(); await loadQuiz(); try{ await srsSync(); }catch(e){}
