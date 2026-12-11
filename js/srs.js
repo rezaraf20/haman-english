@@ -46,7 +46,7 @@ function newLeft(){ return Math.max(0, (prefs.newPerDay || 10) - (dayRec().nw ||
 function buildQueue(){
   var now = Date.now();
   var due = VOCAB.filter(function(v){ var c = srs[v.w]; return c && c.d <= now; }).sort(function(a, b){ return srs[a.w].d - srs[b.w].d; });
-  var fresh = VOCAB.filter(function(v){ return !srs[v.w]; }).sort(function(a, b){ return (vDone[b.w]?1:0) - (vDone[a.w]?1:0); }).slice(0, newLeft());
+  var fresh = VOCAB.filter(function(v){ return !srs[v.w]; }).sort(function(a, b){ return ((b.lexn ? 2 : 0) + (vDone[b.w] ? 1 : 0)) - ((a.lexn ? 2 : 0) + (vDone[a.w] ? 1 : 0)); }).slice(0, newLeft());
   return due.concat(fresh);
 }
 function queueLen(){ return buildQueue().length; }

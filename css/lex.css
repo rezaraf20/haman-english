@@ -1,0 +1,17 @@
+.lextabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:4px;margin:18px 0 6px}
+.lextabs button{flex:1;border:none;background:transparent;color:var(--fg-mut);font-family:inherit;font-size:12.5px;font-weight:600;padding:9px 4px;border-radius:12px;cursor:pointer}
+.lextabs button.on{background:linear-gradient(135deg,#6C4DFF,#8B5CF6);color:#fff;box-shadow:0 4px 12px rgba(108,77,255,.3)}
+.lexq{margin:10px 0 4px}.lexw{font-size:18px;font-weight:700;direction:ltr}.lexi{font-size:12.5px;color:var(--fg-mut);direction:ltr}
+.lexb{flex:none;font-size:11px;font-weight:700;border-radius:8px;padding:1px 8px;background:var(--border);color:var(--fg-mut)}
+.lexb.lv0{background:rgba(20,184,166,.18);color:#0F9488}.lexb.lv1{background:rgba(56,189,248,.2);color:#0B7FB0}.lexb.lv2{background:rgba(108,77,255,.16);color:#5B3FE0}.lexb.lv3{background:rgba(255,107,107,.18);color:#D64545}.lexb.ok{background:rgba(20,184,166,.18);color:#0F9488}
+.lexd{font-size:14.5px;line-height:1.8;direction:ltr;text-align:left;margin:0 0 8px}.lexe{font-size:13.5px;font-style:italic;color:var(--fg-mut);direction:ltr;text-align:left;margin:0 0 8px}.lexe b{color:var(--accent-fg);font-style:normal}
+.lexr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--fg-mut);margin-bottom:8px}.lexs{background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:0 10px;direction:ltr;color:var(--fg)}
+.lexa{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.lexa .mini{width:auto;margin:0;padding:5px 12px}.lexadd{border-color:var(--violet);color:var(--accent-fg)}
+.lexl{font-size:12px;font-weight:600;color:var(--accent-fg);border:1px solid var(--border);border-radius:999px;padding:3px 12px;text-decoration:none;background:var(--bg)}
+.lexpg{display:flex;gap:8px;margin-top:12px}.lexpg .mini{margin:0}.lexcr{font-size:11px;color:var(--fg-mut);line-height:1.8;margin:18px 4px}
+.lexbar{height:8px;border-radius:8px;background:var(--border);overflow:hidden}.lexbar i{display:block;height:100%;background:linear-gradient(90deg,#6C4DFF,#EC4899);transition:width .4s}
+.rdr{text-align:center;padding:24px 18px;background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--violet) 8%,var(--card)))}.rdw{font-size:36px;font-weight:700;direction:ltr;margin:10px 0 2px;letter-spacing:.3px}
+.lexbadges{display:flex;gap:6px;justify-content:center}
+.rdbtn{display:flex;gap:10px;margin-top:14px}.rd{flex:1;border:none;border-radius:16px;padding:14px 8px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;color:#fff}.rd small{display:block;font-size:10.5px;font-weight:500;opacity:.85}
+.rd.no{background:linear-gradient(135deg,#FF6B6B,#FF9A5A)}.rd.yes{background:linear-gradient(135deg,#14B8A6,#38BDF8)}
+.skel{height:64px;border-radius:18px;margin:10px 0;background:linear-gradient(90deg,var(--border),var(--card),var(--border));background-size:200% 100%;animation:skel 1.2s infinite}@keyframes skel{to{background-position:-200% 0}}
