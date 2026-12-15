@@ -1,6 +1,6 @@
 /* lex.js: 5,400-word lexicon (WordNet definitions, CMUdict IPA, frequency levels), searchable dictionary, quick swipe reader and personal review deck */
 var LEX = null, lexBusy = false, lexErr = false, LVL = ['B1', 'B2', 'C1', 'C2'], POSL = {n: 'اسم', v: 'فعل', adj: 'صفت', adv: 'قید'};
-var lexMode = load('hm_lexmode', 'core'), lexQ = '', lexLv = 'all', lexPos = 'all', lexPage = 0, lexFocus = false, lexFlip = false;
+var lexMode = load('hm_lexmode2', 'dict'), lexQ = '', lexLv = 'all', lexPos = 'all', lexPage = 0, lexFocus = false, lexFlip = false;
 var LK = load('hm_lexk', {}), DECK = load('hm_deck', []);
 function lexMk(x){
   var re = new RegExp('\\b(' + x.w.slice(0, Math.max(3, x.w.length - 2)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\w*)', 'i');
@@ -33,7 +33,7 @@ function lexCard(x){
   return '<div class="card lexc"><div class="card-head" data-toggle="lx'+x.n+'"><div class="title-wrap"><span class="lexw">'+esc(x.w)+'</span><span class="lexi">/'+esc(x.ipa)+'/</span></div><span class="lexb pos">'+POSL[x.pos]+'</span><span class="lexb lv'+x.lv+'">'+LVL[x.lv]+'</span></div><div class="card-body"><div class="card-body-inner">'+lexBody(x)+'</div></div></div>';
 }
 function lexTabs(){
-  return '<div class="lextabs">'+[['core', 'منتخب با معنی فارسی'], ['dict', 'فرهنگ ۵٬۴۰۰ لغت'], ['read', 'مطالعهٔ سریع']].map(function(t){ return '<button class="'+(lexMode === t[0] ? 'on' : '')+'" data-lx="mode" data-v="'+t[0]+'">'+t[1]+'</button>'; }).join('')+'</div>';
+  return '<div class="lexstat"><span>📚 '+fa(LEX ? LEX.length : 5400)+' لغت در فرهنگ</span><span>⭐ '+VOCAB.filter(function(v){ return !v.lexn; }).length+' با معنی فارسی</span><span>🔁 '+DECK.length+' افزوده به مرور</span></div><div class="lextabs">'+[['core', '⭐ منتخب فارسی'], ['dict', '📚 فرهنگ '+fa(LEX ? LEX.length : 5400)+' لغت'], ['read', '⚡ مطالعهٔ سریع']].map(function(t){ return '<button class="'+(lexMode === t[0] ? 'on' : '')+'" data-lx="mode" data-v="'+t[0]+'">'+t[1]+'</button>'; }).join('')+'</div>';
 }
 function lexWait(){ return lexErr ? '<p class="daily-usage" style="margin:20px 4px">بارگذاری فرهنگ ممکن نشد؛ اتصال را بررسی کن.</p>' : '<div class="skel"></div><div class="skel"></div><div class="skel"></div><p class="daily-usage" style="text-align:center">در حال آماده‌سازی فرهنگ...</p>'; }
 function renderDict(){
@@ -69,7 +69,7 @@ renderVocab = function(){
   return h;
 };
 function lexAct(a, t){
-  if(a === 'mode'){ lexMode = t.getAttribute('data-v'); save('hm_lexmode', lexMode); lexFlip = false; }
+  if(a === 'mode'){ lexMode = t.getAttribute('data-v'); save('hm_lexmode2', lexMode); lexFlip = false; }
   else if(a === 'lv'){ var v = t.getAttribute('data-v'); lexLv = v === 'all' ? 'all' : +v; lexPage = 0; }
   else if(a === 'pos'){ lexPos = t.getAttribute('data-v'); lexPage = 0; }
   else if(a === 'pg'){ lexPage = Math.max(0, lexPage + +t.getAttribute('data-v')); window.scrollTo(0, 0); }
